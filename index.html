@@ -8,109 +8,194 @@
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#16231f;--mute:#56645f;--line:#d9dfdc;--pale:#f1f4f2;--green:#0b6148;--tag:#ffd43b;color-scheme:light}
-body{font:400 18px/1.5 Archivo,Arial,sans-serif;color:var(--ink);background:#fff}
-img{display:block;max-width:100%;height:auto}
-.wrap{max-width:1160px;margin:0 auto;padding-inline:24px}
-.strip{background:var(--ink);color:#fff;font-size:15px;padding:10px 0}
-header{padding-block:22px}
-.logo{display:inline-block;font-weight:800;font-stretch:80%;font-size:27px;line-height:1.3;background:var(--tag);padding:3px 12px 4px;border-radius:4px}
-h1,h2{font-weight:780;font-stretch:84%;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(40px,6.2vw,72px)}
-h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
-h3{font-size:20px;font-weight:700;margin-bottom:4px}
-p{max-width:62ch}
-.mute{color:var(--mute)}
-.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;padding-block:40px 80px}
-.hero p{font-size:21px;margin-top:20px}
-.sample{background:var(--pale);border-radius:12px;padding:26px}
-.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 14px;padding-bottom:10px;border-bottom:7px solid var(--ink)}
-.tag{border:1px solid #b9c3bf;border-radius:4px;background:#fff;padding:8px 10px 9px;font-size:14px;line-height:1.35}
-.tag b{display:block;font-weight:780;font-stretch:76%;font-size:clamp(23px,2.6vw,30px);line-height:1.1;font-variant-numeric:tabular-nums}
-.low{background:var(--tag);border-color:var(--tag);font-weight:600}
-.sample .mute{font-size:15px}
-.band{background:var(--pale);padding-block:72px}
-.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:36px}
-.phones img{margin-bottom:18px;width:100%;max-width:300px}
-.shots{padding-block:80px;display:grid;gap:64px}
-.shots img{border:1px solid #b9c3bf;border-radius:8px;margin-top:24px}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-block:72px}
-footer{border-top:1px solid var(--line);padding-block:24px;font-size:15px;color:var(--mute)}
-@media(max-width:820px){.hero,.facts{grid-template-columns:1fr;gap:40px}.hero{padding-block:20px 56px}.phones{grid-template-columns:1fr}.band,.facts{padding-block:52px}.shots{padding-block:56px}.sample{padding:18px}.tags{gap:8px}}
-
-.demo{padding-bottom:80px}
-.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:var(--ink);margin-top:24px}
-.sec{padding-block:80px}
-.sec>p{margin-bottom:28px}
-.note{font-size:15px;color:var(--mute);margin-top:14px}
-.n{display:inline-block;background:var(--tag);border-radius:4px;font-weight:800;font-size:18px;line-height:1.3;padding:2px 11px;margin-right:9px}
-table{border-collapse:collapse;width:100%;text-align:left}
-thead th{font-size:15px;font-weight:600;color:var(--mute);padding:0 14px 10px}
-tbody th,tbody td{padding:14px;border-top:1px solid var(--line);vertical-align:middle}
+:root{--bg:#08120f;--up:#0e1d18;--line:#21392f;--ink:#eef5f1;--mute:#9ab0a7;--tag:#ffd43b;--beam:#5ff0b5;--dark:#16231f;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font:400 18px/1.55 Archivo,Arial,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--beam);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:28px}
+.top{position:sticky;top:0;z-index:20;background:rgba(8,18,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:30px;height:70px}
+.logo{font-weight:800;font-stretch:80%;font-size:25px;line-height:1.3;background:var(--tag);color:var(--dark);padding:2px 11px 3px;border-radius:4px;white-space:nowrap}
+.top nav{margin-left:auto;display:flex;gap:28px;font-size:16px;font-weight:550}
+.top nav a{text-decoration:none;padding:6px 0}.top nav a:hover{color:var(--beam)}
+.dev{font-size:15px;color:var(--mute);white-space:nowrap}
+h1,h2{font-weight:680;font-stretch:118%;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(37px,5.3vw,70px)}
+h2{font-size:clamp(28px,3.7vw,46px);margin-bottom:16px}
+h3{font-size:20px;font-weight:680;line-height:1.3}
+p{max-width:60ch}
+.lead{color:var(--mute);margin-bottom:36px;font-size:19px}
+.note{font-size:15px;color:var(--mute);margin-top:16px}
+section{padding-block:104px}
+/* hero */
+.hero{position:relative;padding-block:0;overflow:hidden;min-height:min(780px,calc(100vh - 70px));display:grid;align-items:center}
+.hero .wrap{width:100%;position:relative;z-index:2;padding-block:72px}
+.hero .txt{max-width:640px}
+.hero p{font-size:20px;color:#c4d4cd;margin:24px 0 34px;max-width:33em}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.cta a{text-decoration:none;font-weight:680;padding:14px 24px;border-radius:8px;border:1.5px solid var(--tag);background:var(--tag);color:var(--dark)}
+.cta a+a{background:none;color:var(--ink);border-color:#4a665b}
+.cta a:hover{filter:brightness(1.12)}
+.wallbox{position:absolute;z-index:1;top:50%;left:calc(50% + 60px);width:820px;height:760px;margin-top:-380px;perspective:1300px;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 34%);mask:linear-gradient(90deg,transparent 2%,#000 34%)}
+.wall{position:absolute;inset:0;transform:rotateX(16deg) rotateY(-27deg) rotateZ(5deg);transform-style:preserve-3d;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr);gap:16px}
+.wt{font-style:normal;font-weight:740;font-stretch:78%;font-size:40px;display:grid;place-items:center;border:1px solid #2a463b;border-radius:8px;background:#0d1b16;color:#53705f;font-variant-numeric:tabular-nums;animation:lit 8s calc(var(--r)*.42s) infinite both}
+.wt.win{animation-name:win}
+@keyframes lit{0%,3%{color:#53705f;border-color:#2a463b}7%{color:#eef5f1;border-color:var(--beam)}22%,100%{color:#53705f;border-color:#2a463b}}
+@keyframes win{0%,3%{color:#53705f;background:#0d1b16;border-color:#2a463b;transform:none}9%,80%{color:#16231f;background:#ffd43b;border-color:#ffd43b;transform:translateZ(46px)}92%,100%{color:#53705f;background:#0d1b16;border-color:#2a463b;transform:none}}
+.beam{position:absolute;left:-4%;right:-4%;height:3px;background:var(--beam);box-shadow:0 0 26px 7px rgba(95,240,181,.45);animation:beam 8s infinite linear;transform:translateZ(50px)}
+@keyframes beam{0%{top:0;opacity:0}3%{opacity:1}34%{top:100%;opacity:1}37%,100%{top:100%;opacity:0}}
+/* comparator */
+.lab{background:var(--up);border-block:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.chips button{font:620 17px Archivo,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 18px 8px 10px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.chips svg{width:40px;height:40px}
+.chips button:hover{border-color:#4a665b}
+.chips [aria-pressed=true]{border-color:var(--tag);box-shadow:inset 0 0 0 1px var(--tag)}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:30px 34px 34px}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+.phead h3{font-size:25px;font-stretch:108%}
+.phead span{color:var(--mute)}.phead span b{color:var(--beam)}
+.r{display:grid;grid-template-columns:90px 1fr 130px 130px;gap:22px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.r em{font-style:normal;color:var(--mute);font-size:16px}
+.r strong{font-weight:760;font-stretch:78%;font-size:30px;line-height:1.15;text-align:right;font-variant-numeric:tabular-nums}
+.track{height:10px;border-radius:5px;background:#142720}
+.track i{display:block;height:100%;border-radius:5px;background:#5f8274;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.best strong{background:var(--tag);color:var(--dark);border-radius:5px;padding:4px 11px 5px;justify-self:end}
+.best em{color:var(--tag);font-weight:650}
+.none{color:var(--mute)}
+/* video */
+.frame{border:1px solid #2f5042;border-radius:18px;padding:12px;background:var(--up);box-shadow:0 0 90px -10px rgba(95,240,181,.28)}
+.frame video{width:100%;aspect-ratio:16/9;border-radius:9px;background:#000}
+/* phones */
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:44px}
+.phones>div:nth-child(2){margin-top:56px}.phones>div:nth-child(3){margin-top:112px}
+.phones img{width:100%;max-width:310px;margin-bottom:24px;filter:drop-shadow(0 0 1px #7fa394) drop-shadow(0 24px 50px rgba(0,0,0,.6))}
+.phones h3 b{color:var(--tag);font-stretch:118%;margin-right:10px}
+.phones p{color:var(--mute)}
+/* table */
 .scroll{overflow-x:auto}
-.cmp{min-width:900px;font-variant-numeric:tabular-nums}
-.cmp thead th{border-bottom:5px solid var(--ink)}
-.cmp tbody tr:first-child>*{border-top:0}
-.cmp td{font-weight:700;font-stretch:80%;font-size:22px;white-space:nowrap}
-.cmp .none{font-weight:400;font-stretch:100%;font-size:15px;color:var(--mute)}
-.cmp .gap{color:var(--green)}
+table{border-collapse:collapse;width:100%;min-width:900px;text-align:left;font-variant-numeric:tabular-nums}
+thead th{font-size:16px;font-weight:600;color:var(--mute);padding:0 14px 12px;border-bottom:3px solid var(--beam)}
+tbody th,tbody td{padding:14px;border-bottom:1px solid var(--line)}
+tbody tr:hover>*{background:var(--up)}
+td{font-weight:700;font-stretch:80%;font-size:23px;white-space:nowrap}
+td.none{font-weight:400;font-stretch:100%;font-size:15px}
+.gap{color:var(--beam)}
 .prod{display:flex;align-items:center;gap:14px;font-weight:620;line-height:1.25}
-.prod svg{width:56px;height:56px;flex:none;background:var(--pale);border-radius:8px;padding:6px}
-.lo{display:inline-block;background:var(--tag);border-radius:4px;padding:5px 11px 6px;line-height:1.1}
+.prod svg{width:56px;height:56px;flex:none;background:var(--up);border-radius:10px;padding:6px}
+.lo{display:inline-block;background:var(--tag);color:var(--dark);border-radius:4px;padding:5px 11px 6px;line-height:1.1}
 .lo small{display:block;font-size:13px;font-weight:600;font-stretch:100%}
-.proc .num{font-weight:800;font-size:24px;font-stretch:80%;width:70px}
-.proc tbody th{font-weight:700;width:250px}
-.st{display:inline-flex;align-items:center;gap:9px;font-weight:650;white-space:nowrap}
-.st::before{content:"";width:14px;height:14px;border-radius:50%;border:2.5px solid var(--green)}
-.w::before{background:var(--green)}
-.i::before{background:linear-gradient(90deg,var(--green) 50%,transparent 50%)}
-@media(max-width:820px){.sec{padding-block:56px}.demo{padding-bottom:56px}.cmp{min-width:760px}.proc thead{display:none}.proc tr{display:grid;grid-template-columns:44px 1fr;border-top:1px solid var(--line);padding:16px 0}.proc tbody th,.proc tbody td{border:0;padding:0 0 4px;width:auto}.proc td:nth-child(n+3){grid-column:2}}
+/* process */
+.proc{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(3,1fr);gap:56px 0;margin-top:52px}
+.proc li{counter-increment:n;position:relative;padding:34px 34px 0 0}
+.proc li::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:#2f5042}
+.proc .w::before{background:var(--beam)}
+.proc .i::before{background:linear-gradient(90deg,var(--beam) 50%,#2f5042 50%)}
+.proc li::after{content:counter(n);position:absolute;top:-18px;left:0;background:var(--bg);border:3px solid #2f5042;color:var(--ink);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:760;font-size:17px}
+.proc .w::after{background:var(--beam);border-color:var(--beam);color:var(--bg)}
+.proc .i::after{border-color:var(--beam)}
+.proc p{color:var(--mute);margin:6px 0 10px;font-size:17px}
+.st{font-weight:650;font-size:16px}.w .st{color:var(--beam)}
+/* product shot */
+.shot{perspective:1600px}
+.shot img{border-radius:12px;transform:rotateX(9deg) rotateY(-9deg) scale(.96);box-shadow:0 40px 100px rgba(0,0,0,.65);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.shot:hover img{transform:none}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.facts h2{font-size:30px}.facts p{color:#c4d4cd}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:15px;color:var(--mute)}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+@media(max-width:960px){.wallbox{left:22%;opacity:.4}}
+@media(max-width:820px){
+.top .wrap{height:62px}.top nav{display:none}.dev{margin-left:auto}
+section{padding-block:68px}
+.hero{min-height:0;align-items:start}.hero .wrap{padding-block:48px 380px}
+.wallbox{opacity:1;top:auto;bottom:-20px;left:0;width:560px;height:400px;margin:0;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+.wall{gap:10px;transform:rotateX(18deg) rotateY(-16deg) rotateZ(4deg)}.wt{font-size:27px}
+.panel{padding:22px 18px 24px}
+.r{grid-template-columns:1fr auto;gap:4px 14px}.r .track{grid-column:1/-1;order:3}.r em{grid-row:2;grid-column:1}.r strong{grid-row:1/3;grid-column:2;align-self:center}
+.phones,.proc,.facts{grid-template-columns:1fr}.phones>div:nth-child(n){margin-top:0}
+.proc li{padding:0 0 0 58px}.proc li::before{top:0;bottom:-56px;left:18px;right:auto;width:3px;height:auto}.proc li:last-child::before{display:none}.proc .i::before{background:#2f5042}.proc li::after{top:-4px}
+.frame{padding:7px;border-radius:12px}
+table{min-width:760px}
+.shot img{transform:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beam{display:none}.wt{animation:none}.wt.win{background:var(--tag);color:var(--dark);border-color:var(--tag)}.js .rv{opacity:1;transform:none;transition:none}.track i,.shot img{transition:none}}
 </style>
 </head>
 <body>
-<div class="strip"><div class="wrap">App in development. The screens on this page are concept mock-ups.</div></div>
-<header class="wrap"><span class="logo">Best Seller</span></header>
+<header class="top"><div class="wrap"><span class="logo">Best Seller</span><span class="dev">Concept, in development</span><nav aria-label="Page"><a href="#try">Try it</a><a href="#video">Video</a><a href="#process">Process</a><a href="#status">Status</a></nav></div></header>
 <main>
-<section class="wrap hero">
-<div><h1>Same product. Which store is cheaper?</h1>
-<p>Best Seller is a price comparison app for shoppers in Ottawa, Orléans and Gatineau. It will show what the same product costs at different stores, so you can choose where to buy before you leave home.</p></div>
-<div class="sample"><h3>Wireless headphones</h3><span class="mute">3 stores compared</span>
-<div class="tags"><div class="tag low"><b>$119.99</b>Store B, lowest</div><div class="tag"><b>$129.99</b>Store A</div><div class="tag"><b>$139.99</b>Store D</div></div>
-<span class="mute">Example only. Stores and prices are fictional.</span></div>
-</section>
-<section class="wrap demo"><h2>Watch how it works</h2><p>A 22-second concept demo: search for headphones, compare three stores, then go to the store with the lowest price.</p>
-<video controls muted playsinline preload="metadata" poster="demo-poster.jpg" width="1280" height="720" aria-label="Concept demo of searching, comparing and choosing a store"><source src="demo.mp4" type="video/mp4">Your browser cannot play this video. The same steps are shown below.</video>
-<p class="note">No sound. Stores, products and prices are fictional.</p></section>
-<section class="band"><div class="wrap"><h2>Three steps for the shopper</h2>
+<section class="hero"><div class="wrap"><div class="txt"><h1>Same product. Which store is cheaper?</h1>
+<p>Best Seller is a price comparison app for shoppers in Ottawa, Orléans and Gatineau. It will find the lowest price across stores, so you can choose where to buy before you leave home.</p>
+<div class="cta"><a href="#video">Watch the demo</a><a href="#try">Try an example</a></div></div></div>
+<div class="wallbox" aria-hidden="true"><div class="wall"><i class="wt" style="--r:0">$129.99</i><i class="wt win" style="--r:0">$54.99</i><i class="wt" style="--r:0">$119.99</i><i class="wt" style="--r:0">$139.99</i><i class="wt" style="--r:1">$39.99</i><i class="wt win" style="--r:1">$34.99</i><i class="wt" style="--r:1">$44.99</i><i class="wt" style="--r:1">$36.99</i><i class="wt" style="--r:2">$99.99</i><i class="wt" style="--r:2">$109.99</i><i class="wt" style="--r:2">$94.99</i><i class="wt win" style="--r:2">$89.99</i><i class="wt win" style="--r:3">$149.99</i><i class="wt" style="--r:3">$169.99</i><i class="wt" style="--r:3">$154.99</i><i class="wt" style="--r:3">$159.99</i><i class="wt" style="--r:4">$94.99</i><i class="wt win" style="--r:4">$79.99</i><i class="wt" style="--r:4">$89.99</i><i class="wt" style="--r:4">$84.99</i><i class="wt" style="--r:5">$69.99</i><i class="wt" style="--r:5">$64.99</i><i class="wt win" style="--r:5">$59.99</i><i class="wt" style="--r:5">$74.99</i><span class="beam"></span></div></div></section>
+
+<section class="lab" id="try"><div class="wrap rv"><h2>Pick a product, see the gap</h2><p class="lead">Each bar shows how much more you would pay than at the cheapest store.</p>
+<div class="chips" role="group" aria-label="Example products"><button type="button" aria-pressed="true" data-i="0"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 66V52a28 28 0 0 1 56 0v14" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="15" y="58" width="15" height="25" rx="7" fill="#2fbf8c"/><rect x="70" y="58" width="15" height="25" rx="7" fill="#2fbf8c"/></svg>Headphones</button><button type="button" aria-pressed="false" data-i="1"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 34h36l8 50H22z" fill="#35524a"/><path d="M30 34h36l8 50H22zM36 34c0-14 24-14 24 0M68 42c20-2 20 28 5 30M30 42l-14-6" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="20" r="4" fill="#2fbf8c"/><path d="M36 74h24" stroke="#2fbf8c" stroke-width="6" stroke-linecap="round"/></svg>Kettle</button><button type="button" aria-pressed="false" data-i="2"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 40c7 5 14 4 19-4l5-6 22 21c6 5 13 6 21 7 7 1 10 5 10 11H12z" fill="#35524a"/><path d="M12 40c7 5 14 4 19-4l5-6 22 21c6 5 13 6 21 7 7 1 10 5 10 11H12zM42 45l7-6M50 52l7-6" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 74h77" stroke="#2fbf8c" stroke-width="8" stroke-linecap="round"/></svg>Shoes</button><button type="button" aria-pressed="false" data-i="3"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="31" y="12" width="38" height="38" rx="8" fill="#2fbf8c"/><path d="M50 50v8" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="25" y="58" width="50" height="10" rx="5" fill="#eef5f1"/><path d="M50 68v14M30 88l20-8 20 8M50 80v9M20 46v12h6M80 46v12h-6" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Chair</button><button type="button" aria-pressed="false" data-i="4"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 28h42v22H20z" fill="#2fbf8c"/><path d="M62 33h12v12H62zM74 39h15" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 50h18l4 24H30z" fill="#35524a"/><path d="M26 50h18l4 24H30zM46 58h8" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="74" width="30" height="12" rx="3" fill="#eef5f1"/></svg>Drill</button></div>
+<div class="panel"><div class="phead"><h3 id="pn">Over-ear headphones</h3><span aria-live="polite">Price gap: <b id="pg">$20.00</b></span></div><div id="rows"><div class="r "><b>Store A</b><span class="track"><i style="width:50%"></i></span><em>$10.00 more</em><strong>$129.99</strong></div><div class="r best"><b>Store B</b><span class="track"><i style="width:0%"></i></span><em>Lowest price</em><strong>$119.99</strong></div><div class="r none"><b>Store C</b><span class="track"><i style="width:0%"></i></span><em>Not sold here</em><strong></strong></div><div class="r "><b>Store D</b><span class="track"><i style="width:100%"></i></span><em>$20.00 more</em><strong>$139.99</strong></div></div></div>
+<p class="note">Example only. Stores, products and prices are fictional.</p></div></section>
+
+<section id="video"><div class="wrap rv"><h2>Fast shopping, in 19 seconds</h2><p class="lead">Search for headphones, compare three stores, then go to the store with the lowest price.</p>
+<div class="frame"><video controls playsinline preload="metadata" poster="demo-poster.jpg" width="1280" height="720" aria-label="Concept demo of searching, comparing and choosing a store, with music"><source src="demo.mp4" type="video/mp4">Your browser cannot play this video. The same steps are shown below.</video></div>
+<p class="note">Concept demo with music and sound effects. Stores, products and prices are fictional.</p></div></section>
+
+<section class="lab"><div class="wrap"><h2 class="rv">Three steps for the shopper</h2>
 <div class="phones">
-<div><img src="phone-search.png" width="732" height="1482" alt="Concept phone screen with a search box, a choice of three areas and two example deals"><h3><span class="n">1</span>Search near you</h3><p>Look up a product, or see deals in your area.</p></div>
-<div><img src="phone-compare.png" width="732" height="1482" alt="Concept phone screen listing headphones with prices from two stores each"><h3><span class="n">2</span>Compare stores</h3><p>See the prices side by side, with the lowest one highlighted.</p></div>
-<div><img src="phone-product.png" width="732" height="1482" alt="Concept phone screen for one product with its lowest price and a View at store button"><h3><span class="n">3</span>Buy from the store</h3><p>Follow the link to the store’s own page to buy.</p></div>
+<div class="rv"><img src="phone-search.png" width="724" height="1470" alt="Concept phone screen with a search box, a choice of three areas and two example deals"><h3><b>1</b>Search near you</h3><p>Look up a product, or see deals in your area.</p></div>
+<div class="rv"><img src="phone-compare.png" width="724" height="1470" alt="Concept phone screen listing headphones with prices from two stores each"><h3><b>2</b>Compare stores</h3><p>See the prices side by side, with the lowest one highlighted.</p></div>
+<div class="rv"><img src="phone-product.png" width="724" height="1470" alt="Concept phone screen for one product with its lowest price and a View at store button"><h3><b>3</b>Buy from the store</h3><p>Follow the link to the store’s own page to buy.</p></div>
 </div></div></section>
-<section class="wrap sec"><h2>One table, every store</h2><p>This is the idea at the heart of Best Seller. Each row is one product, and the lowest price stands out.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Example price comparison table"><table class="cmp">
-<thead><tr><th scope="col">Product</th><th scope="col">Store A</th><th scope="col">Store B</th><th scope="col">Store C</th><th scope="col">Store D</th><th scope="col">Price gap</th></tr></thead>
-<tbody><tr><th scope="row"><span class="prod"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 66V52a28 28 0 0 1 56 0v14" fill="none" stroke="#16231f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="15" y="58" width="15" height="25" rx="7" fill="#0b6148"/><rect x="70" y="58" width="15" height="25" rx="7" fill="#0b6148"/></svg>Over-ear headphones</span></th><td>$129.99</td><td><span class="lo">$119.99<small>Lowest</small></span></td><td class="none">Not sold here</td><td>$139.99</td><td class="gap">$20.00</td></tr>
-<tr><th scope="row"><span class="prod"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 34h36l8 50H22z" fill="#c9d8d2"/><path d="M30 34h36l8 50H22zM36 34c0-14 24-14 24 0M68 42c20-2 20 28 5 30M30 42l-14-6" fill="none" stroke="#16231f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="20" r="4" fill="#0b6148"/><path d="M36 74h24" stroke="#0b6148" stroke-width="6" stroke-linecap="round"/></svg>Electric kettle, 1.7 L</span></th><td>$39.99</td><td><span class="lo">$34.99<small>Lowest</small></span></td><td>$36.99</td><td>$44.99</td><td class="gap">$10.00</td></tr>
-<tr><th scope="row"><span class="prod"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 40c7 5 14 4 19-4l5-6 22 21c6 5 13 6 21 7 7 1 10 5 10 11H12z" fill="#c9d8d2"/><path d="M12 40c7 5 14 4 19-4l5-6 22 21c6 5 13 6 21 7 7 1 10 5 10 11H12zM42 45l7-6M50 52l7-6" fill="none" stroke="#16231f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 74h77" stroke="#0b6148" stroke-width="8" stroke-linecap="round"/></svg>Running shoes</span></th><td>$99.99</td><td class="none">Not sold here</td><td><span class="lo">$89.99<small>Lowest</small></span></td><td>$109.99</td><td class="gap">$20.00</td></tr>
-<tr><th scope="row"><span class="prod"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="31" y="12" width="38" height="38" rx="8" fill="#0b6148"/><path d="M50 50v8" fill="none" stroke="#16231f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="25" y="58" width="50" height="10" rx="5" fill="#16231f"/><path d="M50 68v14M30 88l20-8 20 8M50 80v9M20 46v12h6M80 46v12h-6" fill="none" stroke="#16231f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Office chair</span></th><td><span class="lo">$149.99<small>Lowest</small></span></td><td>$169.99</td><td>$154.99</td><td>$159.99</td><td class="gap">$20.00</td></tr>
-<tr><th scope="row"><span class="prod"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 28h42v22H20z" fill="#0b6148"/><path d="M62 33h12v12H62zM74 39h15" fill="none" stroke="#16231f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 50h18l4 24H30z" fill="#c9d8d2"/><path d="M26 50h18l4 24H30zM46 58h8" fill="none" stroke="#16231f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="74" width="30" height="12" rx="3" fill="#16231f"/></svg>Cordless drill, 18 V</span></th><td>$94.99</td><td>$89.99</td><td class="none">Not sold here</td><td><span class="lo">$79.99<small>Lowest</small></span></td><td class="gap">$15.00</td></tr>
+
+<section><div class="wrap rv"><h2>One table, every store</h2><p class="lead">Each row is one product, and the lowest price stands out.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Example price comparison table"><table><thead><tr><th scope="col">Product</th><th scope="col">Store A</th><th scope="col">Store B</th><th scope="col">Store C</th><th scope="col">Store D</th><th scope="col">Price gap</th></tr></thead><tbody><tr><th scope="row"><span class="prod"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 66V52a28 28 0 0 1 56 0v14" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="15" y="58" width="15" height="25" rx="7" fill="#2fbf8c"/><rect x="70" y="58" width="15" height="25" rx="7" fill="#2fbf8c"/></svg>Over-ear headphones</span></th><td>$129.99</td><td><span class="lo">$119.99<small>Lowest</small></span></td><td class="none">Not sold here</td><td>$139.99</td><td class="gap">$20.00</td></tr>
+<tr><th scope="row"><span class="prod"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 34h36l8 50H22z" fill="#35524a"/><path d="M30 34h36l8 50H22zM36 34c0-14 24-14 24 0M68 42c20-2 20 28 5 30M30 42l-14-6" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="20" r="4" fill="#2fbf8c"/><path d="M36 74h24" stroke="#2fbf8c" stroke-width="6" stroke-linecap="round"/></svg>Electric kettle, 1.7 L</span></th><td>$39.99</td><td><span class="lo">$34.99<small>Lowest</small></span></td><td>$36.99</td><td>$44.99</td><td class="gap">$10.00</td></tr>
+<tr><th scope="row"><span class="prod"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 40c7 5 14 4 19-4l5-6 22 21c6 5 13 6 21 7 7 1 10 5 10 11H12z" fill="#35524a"/><path d="M12 40c7 5 14 4 19-4l5-6 22 21c6 5 13 6 21 7 7 1 10 5 10 11H12zM42 45l7-6M50 52l7-6" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 74h77" stroke="#2fbf8c" stroke-width="8" stroke-linecap="round"/></svg>Running shoes</span></th><td>$99.99</td><td class="none">Not sold here</td><td><span class="lo">$89.99<small>Lowest</small></span></td><td>$109.99</td><td class="gap">$20.00</td></tr>
+<tr><th scope="row"><span class="prod"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="31" y="12" width="38" height="38" rx="8" fill="#2fbf8c"/><path d="M50 50v8" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="25" y="58" width="50" height="10" rx="5" fill="#eef5f1"/><path d="M50 68v14M30 88l20-8 20 8M50 80v9M20 46v12h6M80 46v12h-6" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Office chair</span></th><td><span class="lo">$149.99<small>Lowest</small></span></td><td>$169.99</td><td>$154.99</td><td>$159.99</td><td class="gap">$20.00</td></tr>
+<tr><th scope="row"><span class="prod"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 28h42v22H20z" fill="#2fbf8c"/><path d="M62 33h12v12H62zM74 39h15" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 50h18l4 24H30z" fill="#35524a"/><path d="M26 50h18l4 24H30zM46 58h8" fill="none" stroke="#eef5f1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="74" width="30" height="12" rx="3" fill="#eef5f1"/></svg>Cordless drill, 18 V</span></th><td>$94.99</td><td>$89.99</td><td class="none">Not sold here</td><td><span class="lo">$79.99<small>Lowest</small></span></td><td class="gap">$15.00</td></tr>
 </tbody></table></div>
-<p class="note">Example only. Stores, products and prices are fictional. The price gap is the highest price minus the lowest.</p></section>
-<section class="band"><div class="wrap"><h2>How a price gets to the shopper</h2><p style="margin-bottom:28px">Each price goes through six steps. Here is what works today and what is still to come.</p>
-<table class="proc"><thead><tr><th scope="col">Step</th><th scope="col">Name</th><th scope="col">What happens</th><th scope="col">Status today</th></tr></thead><tbody><tr><td class="num">1</td><th scope="row">Receive product data</th><td>Stores share their products and prices through an approved product feed.</td><td><span class="st p">Planned</span></td></tr>
-<tr><td class="num">2</td><th scope="row">Check every row</th><td>A row with no price or no date is refused, so it never reaches shoppers.</td><td><span class="st w">Working</span></td></tr>
-<tr><td class="num">3</td><th scope="row">Sort into categories</th><td>Each product goes into one clear category. Unknown ones wait for a person to review them.</td><td><span class="st w">Working</span></td></tr>
-<tr><td class="num">4</td><th scope="row">Save the price</th><td>A new price replaces the old one, and the old one stays in the price history.</td><td><span class="st w">Working</span></td></tr>
-<tr><td class="num">5</td><th scope="row">Match the same product</th><td>Different stores name the same item differently, so listings are matched before prices are compared.</td><td><span class="st i">In progress</span></td></tr>
-<tr><td class="num">6</td><th scope="row">Show the comparison</th><td>Shoppers see the prices side by side and follow a link to the store.</td><td><span class="st i">In design</span></td></tr>
-</tbody></table></div></section>
-<section class="wrap sec"><h2>The product page</h2><p>Each product page will show one price per store, when it was checked, and the lowest price over time.</p><img src="screen-product.png" width="1920" height="1240" loading="lazy" style="border:1px solid #b9c3bf;border-radius:8px" alt="Concept desktop product page with three store prices and a price history line"></section>
-<section class="band"><div class="wrap facts" style="padding-block:0">
-<div><h2>Where it stands</h2><p>The app is not public yet. The price database and import tools are working. Matching products across stores is in progress, and the shopper screens are being designed.</p></div>
-<div><h2>Affiliate links</h2><p>Best Seller plans to use affiliate links to stores, and may earn a commission when you buy through one. Links will be disclosed where they appear. There are no affiliate links on this page, and Best Seller has no retail partners today.</p></div>
+<p class="note">Example only. Stores, products and prices are fictional. The price gap is the highest price minus the lowest.</p></div></section>
+
+<section class="lab" id="process"><div class="wrap rv"><h2>How a price gets to the shopper</h2><p class="lead">Each price goes through six steps. Here is what works today and what is still to come.</p>
+<ol class="proc"><li class="p"><h3>Receive product data</h3><p>Stores share their products and prices through an approved product feed.</p><span class="st">Planned</span></li>
+<li class="w"><h3>Check every row</h3><p>A row with no price or no date is refused, so it never reaches shoppers.</p><span class="st">Working</span></li>
+<li class="w"><h3>Sort into categories</h3><p>Each product goes into one clear category. Unknown ones wait for a person to review them.</p><span class="st">Working</span></li>
+<li class="w"><h3>Save the price</h3><p>A new price replaces the old one, and the old one stays in the price history.</p><span class="st">Working</span></li>
+<li class="i"><h3>Match the same product</h3><p>Stores name the same item differently, so listings are matched before prices are compared.</p><span class="st">In progress</span></li>
+<li class="i"><h3>Show the comparison</h3><p>Shoppers see the prices side by side and follow a link to the store.</p><span class="st">In design</span></li>
+</ol></div></section>
+
+<section><div class="wrap rv"><h2>Watch the price move</h2><p class="lead">Each product page will show one price per store, when it was checked, and the lowest price over time.</p>
+<div class="shot"><img src="screen-product.png" width="1920" height="1240" loading="lazy" alt="Concept desktop product page with three store prices and a price history line"></div></div></section>
+
+<section class="lab" id="status"><div class="wrap facts">
+<div class="rv"><h2>Where it stands</h2><p>The app is not public yet. The price database and import tools are working. Matching products across stores is in progress, and the shopper screens are being designed.</p></div>
+<div class="rv"><h2>Affiliate links</h2><p>Best Seller plans to use affiliate links to stores, and may earn a commission when you buy through one. Links will be disclosed where they appear. There are no affiliate links on this page, and Best Seller has no retail partners today.</p></div>
 </div></section>
 </main>
 <footer><div class="wrap">Best Seller, a project in development in Ottawa, Canada.</div></footer>
+<script>
+document.documentElement.classList.add('js');
+const data = [["Over-ear headphones", [129.99, 119.99, null, 139.99]], ["Electric kettle, 1.7 L", [39.99, 34.99, 36.99, 44.99]], ["Running shoes", [99.99, null, 89.99, 109.99]], ["Office chair", [149.99, 169.99, 154.99, 159.99]], ["Cordless drill, 18 V", [94.99, 89.99, null, 79.99]]], stores = ["Store A", "Store B", "Store C", "Store D"];
+const money = n => '$' + n.toFixed(2);
+const rows = [...document.querySelectorAll('#rows .r')];
+document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chips button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const [name, ps] = data[b.dataset.i], have = ps.filter(Boolean), lo = Math.min(...have), gap = Math.max(...have) - lo;
+  document.getElementById('pn').textContent = name;
+  document.getElementById('pg').textContent = money(gap);
+  rows.forEach((r, i) => {
+    const p = ps[i];
+    r.className = 'r' + (!p ? ' none' : p === lo ? ' best' : '');
+    r.querySelector('i').style.width = (p ? (p - lo) / gap * 100 : 0) + '%';
+    r.querySelector('em').textContent = !p ? 'Not sold here' : p === lo ? 'Lowest price' : money(p - lo) + ' more';
+    r.querySelector('strong').textContent = p ? money(p) : '';
+  });
+}));
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); seen.unobserve(e.target); } }), { threshold: .08 });
+document.querySelectorAll('.rv').forEach(e => seen.observe(e));
+</script>
 </body>
 </html>
